@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Vitara",
+    "slug": "vitara",
+    "scheme": "vitara",
+    "version": "1.2.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "uz.vitara.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1F7A4D"
+      },
+      "versionCode": 3
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "extra": {
+      "aiUrl": "https://YOUR-SERVER.example.com/ask"
+    }
+  }
+}
