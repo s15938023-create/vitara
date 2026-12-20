@@ -1,0 +1,57 @@
+# Tayyor APK ni (qayta yig'masdan) Releases bo'limiga va "apk" tarmog'iga joylaydi.
+name: Publish APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Build Android APK ishining raqami'
+        required: true
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-apk.yml']
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  RUN_ID: ${{ github.event.inputs.run_id || '50578163023' }}
+  TAG: v1.2.0
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: vitara-apk
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: out
+
+      - name: Fayl nomi
+        run: |
+          f=$(ls out/*.apk | head -1)
+          mv "$f" out/Vitara-1.2.0.apk
+          ls -la out
+
+      - name: Release yaratish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete "$TAG" -R "$GITHUB_REPOSITORY" -y --cleanup-tag || true
+          gh release create "$TAG" out/Vitara-1.2.0.apk -R "$GITHUB_REPOSITORY" \
+            --title "Vitara 1.2.0 (sinov APK)" \
+            --notes "Sinov uchun APK. Telefonga o'rnatish uchun 'Noma'lum manbalardan o'rnatish'ga ruxsat bering."
+
+      - name: APK ni "apk" tarmog'iga joylash
+        run: |
+          cd out
+          git init -q
+          git config user.email "github-actions@users.noreply.github.com"
+          git config user.name "github-actions"
+          git checkout -q -b apk
+          git add Vitara-1.2.0.apk
+          git commit -qm "Vitara 1.2.0 APK"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" apk
