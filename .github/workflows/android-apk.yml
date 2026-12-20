@@ -34,7 +34,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Android SDK (serverda tayyor)
         run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME"
@@ -43,6 +43,8 @@ jobs:
         run: |
           npm install --legacy-peer-deps
           npx expo install --fix -- --legacy-peer-deps
+          npx expo install react react-native expo-font expo-router expo-constants expo-linking expo-status-bar expo-keep-awake react-native-screens react-native-safe-area-context react-native-svg @react-native-async-storage/async-storage @expo/vector-icons -- --legacy-peer-deps
+          node -e "for (const p of ['expo','react','react-native','expo-router']) console.log(p, require(p + '/package.json').version)"
 
       - name: Expo loyihasi diagnostikasi
         run: npx expo-doctor || true
@@ -54,7 +56,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --no-daemon
+          ./gradlew assembleRelease --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:

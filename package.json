@@ -11,16 +11,17 @@
   "dependencies": {
     "@expo/vector-icons": "*",
     "@react-native-async-storage/async-storage": "*",
-    "expo": "~58.0.0",
+    "expo": "~58.1.4",
     "expo-constants": "*",
     "expo-keep-awake": "*",
     "expo-linking": "*",
     "expo-router": "*",
     "expo-status-bar": "*",
     "react": "*",
-    "react-native": "*",
+    "react-native": "0.88.2",
     "react-native-safe-area-context": "*",
     "react-native-screens": "*",
-    "react-native-svg": "*"
+    "react-native-svg": "*",
+    "expo-font": "*"
   }
 }
